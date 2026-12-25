@@ -7,6 +7,8 @@
 //
 // The fonts are made by tools/make_chs_font.py. Each game has its own list of characters, hence one font each.
 #include "fh2mod.h"
+#include "fh2mod_l10n.h"
+#include "chs_l10n.inc"      // l10n/*.po, built in by platform/tools/l10n/po2inc.py
 #include "resource.h"
 
 #include <windows.h>
@@ -31,13 +33,15 @@ FH2MOD_EXPORT int fh2mod_init(const FH2ModApi* api) {
     info.size             = sizeof info;
     info.name             = "FH2 CHS";
     info.version          = CHS_VERSION;
-    info.github_repo      = "qiangqiang101/FH2-CHS";
+    info.github_repo      = "qiangqiang101/FH2-ChineseSimplified";
     info.platform_version = FH2MOD_PLATFORM_VERSION;
     info.check_updates    = 1;
-    info.description      = "Shows the game's Traditional Chinese, and other mods', in Simplified characters. "
-                            "Set the game's language to Traditional Chinese to use it.";
+    // L10N: what the mod does, on its page. zh_Hant is written in Traditional: this mod's font shows it as Simplified.
+    info.description = FH2_TR_DESCRIPTION("Shows the game's Traditional Chinese, and other mods', in Simplified characters. "
+                                          "Set the game's language to Traditional Chinese to use it.");
     FH2Mod* mod = api->register_mod(&info);
     if (!mod) return 1;
+    FH2_ADD_TRANSLATIONS(api, mod, chs_translations);   // nothing before platform 2.9.0: English
 
     // Before API 14 the platform only ran for FH2.
     const bool ff      = api->api_version >= 14 && api->game() == FH2MOD_GAME_FF;

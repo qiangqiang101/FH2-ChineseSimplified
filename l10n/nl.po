@@ -1,0 +1,12 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: FH2CHS\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "mod.description"
+msgid "Shows the game's Traditional Chinese, and other mods', in Simplified characters. Set the game's language to Traditional Chinese to use it."
+msgstr "Toont het traditioneel Chinees van het spel en van andere mods in vereenvoudigde tekens. Zet de taal van het spel op traditioneel Chinees om dit te gebruiken."

@@ -59,13 +59,24 @@
 需要 CMake、Ninja 和 [llvm-mingw](https://github.com/mstorsjo/llvm-mingw)，并确保它们都在 `PATH` 中。
 
 ```bash
-git clone --recursive <本仓库地址>
-cd FH2-CHS
+git clone --recursive https://github.com/qiangqiang101/FH2-ChineseSimplified.git
+cd FH2-ChineseSimplified
 cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_TOOLCHAIN_FILE="$PWD/platform/cmake/mingw-w64-x86_64.cmake"
 cmake --build build --target fh2chs fh2mod_platform
 ```
 
 编译结果是 `build/FH2CHS.dll` 和 `build/platform/DWrite.dll`。
+
+### 翻译
+
+模组在 MODS 页面上的说明会跟随游戏语言显示，译文在 [`l10n`](l10n) 里，每种语言一个 PO 文件。修改译文后运行：
+
+```bash
+python platform/tools/l10n/extract.py --domain FH2CHS src
+python platform/tools/l10n/po2inc.py src/chs_l10n.inc chs_translations l10n/*.po
+```
+
+`zh_Hant.po` 必须用繁体字书写，并且只能用游戏字体里已有的字，显示时会自动变成简体。
 
 ### 重新生成字体
 

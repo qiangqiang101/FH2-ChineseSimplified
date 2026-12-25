@@ -52,6 +52,14 @@ jobs:
             echo "name=FH2CHS-v${version}-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Check that the translations are built in
+        shell: bash
+        env:
+          PYTHONUTF8: "1"
+        run: |
+          python platform/tools/l10n/extract.py --check --domain FH2CHS src
+          python platform/tools/l10n/po2inc.py --check src/chs_l10n.inc chs_translations l10n/*.po
+
       - name: Install llvm-mingw + ninja
         shell: pwsh
         run: |

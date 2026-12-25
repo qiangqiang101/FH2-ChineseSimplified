@@ -1,0 +1,14 @@
+# FH2CHS: the English text to translate, from tools/l10n/extract.py. Don't edit this file: run it again.
+# Translate it into l10n/<language>.po (pl.po, pt_BR.po): docs/translating.md in the FH2 Mod Platform.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: FH2CHS\n"
+
+#. what the mod does, on its page. zh_Hant is written in Traditional: this mod's font shows it as Simplified.
+#: src/chs.cpp:40
+#, max-length:450
+msgctxt "mod.description"
+msgid "Shows the game's Traditional Chinese, and other mods', in Simplified characters. Set the game's language to Traditional Chinese to use it."
+msgstr ""
